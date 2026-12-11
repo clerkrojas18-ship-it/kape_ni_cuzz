@@ -1,0 +1,1044 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kape Ni Cuzz | Filipino Iced Coffee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --coffee: #321c13;
+  --brown: #633b29;
+  --cream: #fff8ec;
+  --caramel: #c68b52;
+  --orange: #e9a75c;
+  --muted: #927d6c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--coffee);
+}
+
+header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  background: rgba(255,248,236,.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #321c1310;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo span { color: var(--caramel); }
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--coffee);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+nav a:hover { color: var(--caramel); }
+
+.cart-btn {
+  background: var(--coffee);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.hero {
+  min-height: 590px;
+  padding: 80px 9%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 85% 40%, #e9c79b 0%, transparent 36%),
+    linear-gradient(120deg,#fff8ec,#f1dfc6);
+}
+
+.tag {
+  display: inline-block;
+  padding: 9px 16px;
+  background: #ead4b7;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px,6vw,76px);
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: var(--caramel); }
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 490px;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  background: var(--coffee);
+  color: white;
+  padding: 16px 27px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--caramel);
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  min-height: 390px;
+  border-radius: 180px 180px 25px 25px;
+  background: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1000') center/cover;
+  box-shadow: 18px 20px 0 #c68b5240;
+  position: relative;
+}
+
+.hero-label {
+  position: absolute;
+  bottom: 25px;
+  left: -25px;
+  background: white;
+  padding: 18px 24px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px #0002;
+  font-weight: 800;
+}
+
+.section {
+  padding: 85px 9%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading small {
+  color: var(--caramel);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.section-heading p { color: var(--muted); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.filter {
+  padding: 11px 22px;
+  border: 1px solid #dfc9ae;
+  background: transparent;
+  color: var(--coffee);
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.filter.active, .filter:hover {
+  background: var(--coffee);
+  color: white;
+}
+
+.search {
+  display: block;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto 35px;
+  padding: 15px 20px;
+  border: 1px solid #dfc9ae;
+  border-radius: 30px;
+  outline: none;
+  font-size: 14px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px #321c130d;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #321c1320;
+}
+
+.product-img {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--orange);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.product-info { padding: 22px; }
+
+.product-info h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 21px;
+  margin-bottom: 9px;
+}
+
+.product-info p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  min-height: 42px;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.add-btn {
+  background: var(--coffee);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.add-btn:hover { background: var(--caramel); }
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+  display: none;
+}
+
+.about {
+  background: var(--coffee);
+  color: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 43px;
+  margin: 15px 0;
+}
+
+.about p {
+  line-height: 1.9;
+  color: #ddc9b4;
+  margin-bottom: 20px;
+}
+
+.about-image {
+  height: 370px;
+  border-radius: 20px;
+  background: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000') center/cover;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.feature {
+  background: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 18px;
+}
+
+.feature .emoji { font-size: 35px; }
+
+.feature h3 { margin: 15px 0 8px; }
+
+.feature p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.contact {
+  text-align: center;
+  background: #f0dfc8;
+}
+
+.contact h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+footer {
+  background: #24140e;
+  color: #ddc9b4;
+  padding: 35px 8%;
+  text-align: center;
+  line-height: 2;
+}
+
+footer strong {
+  color: white;
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+}
+
+/* CART DRAWER */
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0007;
+  z-index: 200;
+  display: none;
+}
+
+.cart-overlay.show { display: block; }
+
+.cart-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: min(420px,100%);
+  background: var(--cream);
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.close {
+  border: none;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #dfc9ae;
+}
+
+.cart-item small { color: var(--muted); }
+
+.quantity {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.quantity button {
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  background: #ead4b7;
+}
+
+.cart-total {
+  border-top: 2px solid #dfc9ae;
+  padding-top: 20px;
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.checkout {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 0;
+  color: var(--muted);
+}
+
+/* CHECKOUT MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #0009;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  background: var(--cream);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 440px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-box h2 {
+  font-family: 'Playfair Display',serif;
+  margin-bottom: 20px;
+}
+
+.modal-box input, .modal-box textarea, .modal-box select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #dfc9ae;
+  border-radius: 9px;
+  background: white;
+  font: inherit;
+}
+
+.modal-box textarea { resize: vertical; }
+
+.modal-box button { width: 100%; margin-top: 12px; }
+
+@media(max-width:850px) {
+  header { padding: 0 5%; }
+  nav { gap: 12px; }
+  nav a { font-size: 12px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { min-height: 330px; }
+  .menu-grid { grid-template-columns: repeat(2,1fr); }
+  .about { grid-template-columns: 1fr; }
+}
+
+@media(max-width:550px) {
+  header { height: auto; padding: 17px 5%; flex-wrap: wrap; gap: 15px; }
+  nav { order: 3; width: 100%; justify-content: space-between; }
+  .hero { padding: 55px 7%; }
+  .section { padding: 65px 6%; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .features { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 34px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KAPE NI <span>CUZZ.</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="cart-btn" onclick="openCart()">
+    🛒 Cart (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div>
+    <span class="tag">☕ SARAP NA MAY PINOY PRIDE</span>
+
+    <h1>Your Daily Dose of <span>Pinoy</span> Coffee.</h1>
+
+    <p>
+      From classic Barako to creamy Ube Latte,
+      experience the Filipino flavors you love
+      in every refreshing sip. Made with love,
+      brewed for your cravings.
+    </p>
+
+    <a href="#menu" class="primary-btn">Explore Our Menu →</a>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-label">
+      Best Seller ⭐<br>
+      <span style="color:#c68b52">Ube Cream Latte</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="section" id="menu">
+
+  <div class="section-heading">
+    <small>OUR COFFEE COLLECTION</small>
+    <h2>Discover Your New Favorite</h2>
+    <p>Locally inspired flavors, made for every coffee lover.</p>
+  </div>
+
+  <input class="search" id="search"
+    type="text"
+    placeholder="🔍 Search your favorite coffee..."
+    oninput="renderMenu()">
+
+  <div class="filters">
+    <button class="filter active" onclick="setCategory('All',this)">All</button>
+    <button class="filter" onclick="setCategory('Classic',this)">Classic</button>
+    <button class="filter" onclick="setCategory('Filipino',this)">Pinoy Specials</button>
+    <button class="filter" onclick="setCategory('Non-Coffee',this)">Non-Coffee</button>
+    <button class="filter" onclick="setCategory('Special',this)">Signature</button>
+  </div>
+
+  <div class="menu-grid" id="menu-grid"></div>
+  <div class="no-results" id="no-results">
+    No coffee found. Try another flavor! ☕
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+  <div>
+    <small style="color:#e9a75c;letter-spacing:3px">
+      OUR STORY
+    </small>
+
+    <h2>Made for the Love of Coffee.</h2>
+
+    <p>
+      Kape Ni Cuzz is more than just an iced coffee shop.
+      It celebrates Filipino creativity, local ingredients,
+      and the love of sharing good coffee with family and friends.
+    </p>
+
+    <p>
+      Every cup brings together familiar Filipino flavors
+      and modern coffee creations. Affordable, refreshing,
+      and proudly Pinoy!
+    </p>
+
+    <a href="#menu" class="primary-btn"
+      style="background:#c68b52">
+      Taste the Difference
+    </a>
+  </div>
+
+  <div class="about-image"></div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="section">
+  <div class="section-heading">
+    <small>WHY KAPE NI CUZZ?</small>
+    <h2>More Than Just Coffee</h2>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="emoji">🇵🇭</div>
+      <h3>100% Pinoy Inspired</h3>
+      <p>Enjoy locally inspired flavors and Filipino coffee culture.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🧋</div>
+      <h3>Freshly Made</h3>
+      <p>Every cup is prepared fresh for a satisfying experience.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">❤️</div>
+      <h3>Affordable Happiness</h3>
+      <p>Delicious coffee that fits your everyday budget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+  <h2>Let's Have a Coffee, Cuzz!</h2>
+  <p>Good coffee, good vibes, and good company. Always.</p>
+  <a href="mailto:hello@kapenicuzz.com" class="primary-btn">
+    Contact Us
+  </a>
+</section>
+
+<footer>
+  <strong>KAPE NI CUZZ.</strong>
+  <p>Made with ☕ and ❤️ in the Philippines.</p>
+  <p>© 2026 Kape Ni Cuzz. All Rights Reserved.</p>
+</footer>
+
+<!-- CART -->
+
+<div class="cart-overlay" id="cart-overlay"
+  onclick="if(event.target===this)closeCart()">
+
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>Your Coffee Cart 🛒</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="total">₱0</span>
+    </div>
+
+    <button class="primary-btn checkout"
+      onclick="checkout()">
+      Proceed to Checkout →
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+
+<div class="modal" id="checkout-modal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between">
+      <h2>Order Details ☕</h2>
+      <button class="close" style="width:auto;margin:0"
+        onclick="closeCheckout()">×</button>
+    </div>
+
+    <form id="order-form">
+      <input id="customer-name" placeholder="Full Name" required>
+      <input id="customer-phone" type="tel"
+        placeholder="Contact Number" required>
+      <textarea id="customer-address"
+        placeholder="Delivery Address" rows="3" required></textarea>
+
+      <select id="payment" required>
+        <option value="">Select Payment Method</option>
+        <option>Cash on Delivery</option>
+        <option>GCash</option>
+        <option>Pay at Store</option>
+      </select>
+
+      <div id="order-summary"
+        style="margin:15px 0;line-height:1.8"></div>
+
+      <button class="primary-btn" type="submit">
+        Place My Order
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+
+// COFFEE MENU
+
+const products = [
+  {
+    id:1,
+    name:"Classic Iced Coffee",
+    category:"Classic",
+    price:79,
+    badge:"BEST SELLER",
+    desc:"Smooth espresso with creamy milk and ice.",
+    image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"
+  },
+  {
+    id:2,
+    name:"Ube Cream Latte",
+    category:"Filipino",
+    price:99,
+    badge:"PINoy FAVORITE",
+    desc:"Rich ube flavor with espresso and creamy milk.",
+    image:"https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600"
+  },
+  {
+    id:3,
+    name:"Caramel Macchiato",
+    category:"Classic",
+    price:99,
+    badge:"POPULAR",
+    desc:"Sweet caramel with bold espresso and milk.",
+    image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600"
+  },
+  {
+    id:4,
+    name:"Pandan Iced Latte",
+    category:"Filipino",
+    price:109,
+    badge:"PINoy SPECIAL",
+    desc:"Aromatic pandan mixed with smooth coffee.",
+    image:"https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600"
+  },
+  {
+    id:5,
+    name:"Kapeng Barako",
+    category:"Filipino",
+    price:89,
+    badge:"LOCAL PRIDE",
+    desc:"Strong Filipino coffee with a bold aroma.",
+    image:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"
+  },
+  {
+    id:6,
+    name:"Leche Flan Latte",
+    category:"Special",
+    price:119,
+    badge:"SIGNATURE",
+    desc:"Sweet custard-inspired coffee with creamy foam.",
+    image:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600"
+  },
+  {
+    id:7,
+    name:"Brown Sugar Latte",
+    category:"Classic",
+    price:99,
+    badge:"FAN FAVORITE",
+    desc:"Espresso, fresh milk and brown sugar sweetness.",
+    image:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600"
+  },
+  {
+    id:8,
+    name:"Mango Graham Frappe",
+    category:"Non-Coffee",
+    price:119,
+    badge:"REFRESHING",
+    desc:"Tropical mango with graham cracker goodness.",
+    image:"https://images.unsplash.com/photo-1546173159-315724a31696?w=600"
+  },
+  {
+    id:9,
+    name:"Strawberry Milk",
+    category:"Non-Coffee",
+    price:99,
+    badge:"NO COFFEE",
+    desc:"Sweet strawberry blended with creamy milk.",
+    image:"https://images.unsplash.com/photo-1553787499-6f9133860278?w=600"
+  },
+  {
+    id:10,
+    name:"Salted Caramel",
+    category:"Special",
+    price:119,
+    badge:"SIGNATURE",
+    desc:"Caramel sweetness balanced with a hint of salt.",
+    image:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600"
+  },
+  {
+    id:11,
+    name:"Chocolate Hazelnut",
+    category:"Non-Coffee",
+    price:109,
+    badge:"CHOCOLATE LOVE",
+    desc:"Chocolate and hazelnut in a creamy iced drink.",
+    image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600"
+  },
+  {
+    id:12,
+    name:"Dirty Matcha",
+    category:"Special",
+    price:119,
+    badge:"TRENDING",
+    desc:"Earthy matcha combined with a shot of espresso.",
+    image:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600"
+  }
+];
+
+let category = "All";
+let cart = [];
+
+const peso = value =>
+  "₱" + value.toLocaleString("en-PH");
+
+function renderMenu() {
+  const grid = document.getElementById("menu-grid");
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (category === "All" || p.category === category) &&
+    p.name.toLowerCase().includes(search)
+  );
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product">
+      <div class="product-img"
+        style="background-image:url('${p.image}')">
+        <span class="product-badge">${p.badge}</span>
+      </div>
+
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+
+        <div class="product-bottom">
+          <span class="price">${peso(p.price)}</span>
+          <button class="add-btn" onclick="addToCart(${p.id})">
+            + Add
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("no-results").style.display =
+    filtered.length ? "none" : "block";
+}
+
+function setCategory(value, button) {
+  category = value;
+
+  document.querySelectorAll(".filter").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  renderMenu();
+}
+
+// CART FUNCTIONS
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const item = cart.find(p => p.id === id);
+
+  if(item) {
+    item.quantity++;
+  } else {
+    cart.push({...product,quantity:1});
+  }
+
+  updateCart();
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(p => p.id === id);
+
+  if(!item) return;
+
+  item.quantity += amount;
+
+  if(item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  updateCart();
+}
+
+function updateCart() {
+  const container = document.getElementById("cart-items");
+
+  const count = cart.reduce((sum,p) =>
+    sum + p.quantity,0);
+
+  const total = cart.reduce((sum,p) =>
+    sum + p.price*p.quantity,0);
+
+  document.getElementById("cart-count").innerText = count;
+  document.getElementById("total").innerText = peso(total);
+
+  if(cart.length === 0) {
+    container.innerHTML = `
+      <div class="empty">
+        <h2>☕</h2>
+        <p>Your cart is empty.</p>
+        <p>Add your favorite coffee!</p>
+      </div>
+    `;
+  } else {
+    container.innerHTML = cart.map(p => `
+      <div class="cart-item">
+        <div>
+          <strong>${p.name}</strong><br>
+          <small>${peso(p.price)} each</small>
+
+          <div class="quantity">
+            <button onclick="changeQuantity(${p.id},-1)">−</button>
+            ${p.quantity}
+            <button onclick="changeQuantity(${p.id},1)">+</button>
+          </div>
+        </div>
+
+        <strong>${peso(p.price*p.quantity)}</strong>
+      </div>
+    `).join("");
+  }
+}
+
+function openCart() {
+  document.getElementById("cart-overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("cart-overlay").classList.remove("show");
+}
+
+// CHECKOUT FUNCTIONS
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  closeCart();
+
+  const total = cart.reduce((sum,p) =>
+    sum + p.price*p.quantity,0);
+
+  document.getElementById("order-summary").innerHTML =
+    "<strong>Your Order:</strong><br>" +
+    cart.map(p =>
+      `${p.name} × ${p.quantity} — ${peso(p.price*p.quantity)}`
+    ).join("<br>") +
+    `<br><br><strong>Total: ${peso(total)}</strong>`;
+
+  document.getElementById("checkout-modal").classList.add("show");
+}
+
+function closeCheckout() {
+  document.getElementById("checkout-modal").classList.remove("show");
+}
+
+document.getElementById("order-form").addEventListener("submit",
+  function(e) {
+    e.preventDefault();
+
+    const order = {
+      name: document.getElementById("customer-name").value,
+      phone: document.getElementById("customer-phone").value,
+      address: document.getElementById("customer-address").value,
+      payment: document.getElementById("payment").value,
+      items: cart.map(p => ({
+        name:p.name,
+        quantity:p.quantity,
+        price:p.price
+      })),
+      total: cart.reduce((sum,p) =>
+        sum + p.price*p.quantity,0)
+    };
+
+    // Demo checkout: no payment or server connection.
+    alert(
+      "Thank you, " + order.name + "!\n\n" +
+      "Your order has been prepared in this demo.\n" +
+      "Total: " + peso(order.total) +
+      "\nPayment: " + order.payment
+    );
+
+    console.log("Customer order:",order);
+
+    cart = [];
+    updateCart();
+    closeCheckout();
+    document.getElementById("order-form").reset();
+  }
+);
+
+renderMenu();
+updateCart();
+
+</script>
+</body>
+</html>
